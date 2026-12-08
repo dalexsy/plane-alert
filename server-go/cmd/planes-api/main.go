@@ -59,6 +59,8 @@ func main() {
 		if alerts, err = startAlerts(app, *root); err != nil {
 			log.Print("PWA alerts disabled: ", err)
 		}
+	} else {
+		app.AlertsOff = "muted on this host"
 	}
 	server := &http.Server{Addr: *listen, Handler: app.Handler(), ReadHeaderTimeout: 3 * time.Second, ReadTimeout: 20 * time.Second, WriteTimeout: 20 * time.Second, IdleTimeout: 20 * time.Second, MaxHeaderBytes: 16 << 10}
 	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGTERM, syscall.SIGINT)

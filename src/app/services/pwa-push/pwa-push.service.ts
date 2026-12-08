@@ -63,6 +63,10 @@ export class PwaPushService {
     const vapid = await this.fetchVapidPublicKey();
     if (!vapid) return 'skipped';
 
+    const existing = await registration.pushManager.getSubscription();
+    if (existing && !this.usesKey(existing, vapid)) {
+      await existing.unsubscribe();
+    }
     const subscription = await registration.pushManager.subscribe({
       userVisibleOnly: true,
       applicationServerKey: urlBase64ToUint8Array(vapid) as BufferSource,
@@ -134,6 +138,15 @@ export class PwaPushService {
       pwaNotificationsEnabled: false,
     });
     this.setPwaAlertsEnabledLocally(false);
+  }
+
+  /** A subscription made with another server key cannot be reused. */
+  private usesKey(sub: PushSubscription, vapid: string): boolean {
+    const have = sub.options?.applicationServerKey;
+    if (!have) return false;
+    const want = urlBase64ToUint8Array(vapid);
+    const a = new Uint8Array(have);
+    return a.length === want.length && a.every((v, i) => v === want[i]);
   }
 
   private async fetchVapidPublicKey(): Promise<string | null> {
