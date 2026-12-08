@@ -21,6 +21,7 @@ type App struct {
 	Aircraft       aircraft.Fetcher
 	Push           push.Client
 	Alerts         *pwaapi.Handler
+	AlertsOff      string
 	AlertStats     func() (lastScan, sent int64)
 	Antenna        interface {
 		Snapshot() (Object, error)

@@ -11,14 +11,16 @@ import (
 	webpush "github.com/SherClockHolmes/webpush-go"
 )
 
+var ErrNoKeys = errors.New("VAPID keys not configured")
+
 // Keys are the VAPID key pair; the file format matches the previous service.
 type Keys struct {
 	PublicKey  string `json:"publicKey"`
 	PrivateKey string `json:"privateKey"`
 }
 
-// LoadKeys reads env, then planes-vapid.json. It generates a pair only when
-// PLANES_API_WEB_PUSH_AUTO_VAPID=1, because new keys invalidate old subscriptions.
+// LoadKeys reads env, then planes-vapid.json. When neither exists it creates a pair once and keeps it;
+// PLANES_API_WEB_PUSH_AUTO_VAPID=0 turns that off.
 func LoadKeys(root string) (Keys, error) {
 	pub, priv := strings.TrimSpace(os.Getenv("PLANES_VAPID_PUBLIC_KEY")), strings.TrimSpace(os.Getenv("PLANES_VAPID_PRIVATE_KEY"))
 	if pub != "" && priv != "" {
@@ -32,8 +34,8 @@ func LoadKeys(root string) (Keys, error) {
 		}
 		return Keys{}, errors.New("invalid planes-vapid.json")
 	}
-	if os.Getenv("PLANES_API_WEB_PUSH_AUTO_VAPID") != "1" {
-		return Keys{}, errors.New("VAPID keys not configured")
+	if os.Getenv("PLANES_API_WEB_PUSH_AUTO_VAPID") == "0" {
+		return Keys{}, ErrNoKeys
 	}
 	priv, pub, err := webpush.GenerateVAPIDKeys()
 	if err != nil {

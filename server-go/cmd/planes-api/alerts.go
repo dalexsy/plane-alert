@@ -20,7 +20,12 @@ func webPushEnabled() bool {
 	return os.Getenv("DRYL_ENV") != "staging" || flag == "1"
 }
 
-func startAlerts(app *api.App, root string) (*alertrun.Runner, error) {
+func startAlerts(app *api.App, root string) (r *alertrun.Runner, err error) {
+	defer func() {
+		if err != nil {
+			app.AlertsOff = "startup failed"
+		}
+	}()
 	keys, err := alertstore.LoadKeys(root)
 	if err != nil {
 		return nil, err
