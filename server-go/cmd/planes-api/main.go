@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"dryl-planes/internal/alertrun"
 	"dryl-planes/internal/antenna"
 	"dryl-planes/internal/api"
 	"flag"
@@ -52,6 +53,13 @@ func main() {
 	}
 	app := &api.App{Root: *root, Revision: revision}
 	app.Push.Token = os.Getenv("PUSHOVER_API_TOKEN")
+	var alerts *alertrun.Runner
+	if webPushEnabled() {
+		var err error
+		if alerts, err = startAlerts(app, *root); err != nil {
+			log.Print("PWA alerts disabled: ", err)
+		}
+	}
 	server := &http.Server{Addr: *listen, Handler: app.Handler(), ReadHeaderTimeout: 3 * time.Second, ReadTimeout: 20 * time.Second, WriteTimeout: 20 * time.Second, IdleTimeout: 20 * time.Second, MaxHeaderBytes: 16 << 10}
 	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGTERM, syscall.SIGINT)
 	defer stop()
@@ -72,6 +80,9 @@ func main() {
 		}
 		app.Antenna = receiver
 		receiver.Start(ctx)
+	}
+	if alerts != nil {
+		alerts.Start(ctx)
 	}
 	drained := make(chan error, 1)
 	go func() {
