@@ -4,6 +4,7 @@ import (
 	"dryl-planes/internal/aircraft"
 	"dryl-planes/internal/geocode"
 	"dryl-planes/internal/push"
+	"dryl-planes/internal/pwaapi"
 	"encoding/json"
 	"errors"
 	"io"
@@ -19,6 +20,8 @@ type App struct {
 	Root, Revision string
 	Aircraft       aircraft.Fetcher
 	Push           push.Client
+	Alerts         *pwaapi.Handler
+	AlertStats     func() (lastScan, sent int64)
 	Antenna        interface {
 		Snapshot() (Object, error)
 		Polling() bool
@@ -63,7 +66,7 @@ func (a *App) Handler() http.Handler {
 	mux := http.NewServeMux()
 	a.slots = make(chan struct{}, 4)
 	mux.HandleFunc("GET /health", func(w http.ResponseWriter, r *http.Request) {
-		JSON(w, 200, map[string]any{"ok": true, "backend": "go-planes", "revision": a.Revision, "notificationProcessingEnabled": false, "antennaPollingEnabled": a.Antenna != nil && a.Antenna.Polling()})
+		JSON(w, 200, map[string]any{"ok": true, "backend": "go-planes", "revision": a.Revision, "notificationProcessingEnabled": a.Alerts != nil, "pwaAlerts": a.alertHealth(), "antennaPollingEnabled": a.Antenna != nil && a.Antenna.Polling()})
 	})
 	mux.HandleFunc("GET /adsbPointProxy", func(w http.ResponseWriter, r *http.Request) {
 		lat, e1 := strconv.ParseFloat(r.URL.Query().Get("lat"), 64)
@@ -88,6 +91,9 @@ func (a *App) Handler() http.Handler {
 	mux.HandleFunc("GET /reverseGeocode", geocode.Handler)
 	mux.HandleFunc("GET /getMilitaryHistory", a.history)
 	mux.HandleFunc("POST /getMilitaryHistory", a.history)
+	if a.Alerts != nil {
+		a.Alerts.Mount(mux)
+	}
 	mux.HandleFunc("POST /registerDevice", notificationsOff)
 	mux.HandleFunc("GET /checkDevice", notificationsOff)
 	mux.HandleFunc("POST /checkDevice", notificationsOff)
