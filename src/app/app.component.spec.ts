@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { AppComponent } from './app.component';
 import { NotificationService } from './services/notification/notification.service';
-import { PushRegistrationService } from './services/push-registration/push-registration.service';
+import { PwaPushService } from './services/pwa-push/pwa-push.service';
 
 describe('AppComponent', () => {
   beforeEach(async () => {
@@ -13,10 +13,10 @@ describe('AppComponent', () => {
           useValue: { evaluateStatus: () => Promise.resolve() },
         },
         {
-          provide: PushRegistrationService,
+          provide: PwaPushService,
           useValue: {
-            getStoredUserKey: () => null,
-            registerDevice: () => Promise.resolve(),
+            isPwaAlertsEnabledLocally: () => false,
+            subscribePwaAlerts: () => Promise.resolve('skipped'),
           },
         },
       ],

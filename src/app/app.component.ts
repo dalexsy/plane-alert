@@ -6,7 +6,7 @@ import {
   NotificationService,
   NotificationStatusInfo,
 } from './services/notification/notification.service';
-import { PushRegistrationService } from './services/push-registration/push-registration.service';
+import { PwaPushService } from './services/pwa-push/pwa-push.service';
 
 function isSightingsPath(): boolean {
   if (typeof location === 'undefined') return false;
@@ -26,25 +26,27 @@ export class AppComponent implements OnInit {
 
   constructor(
     private notificationService: NotificationService,
-    private pushRegistration: PushRegistrationService
+    private pwaPush: PwaPushService
   ) {}
 
   ngOnInit() {
-    // Pushover alerts are server-side — re-register whenever we have a stored key.
-    setTimeout(() => this.syncPushoverRegistration(), 2000);
+    // Alerts are sent by the server to this installed app; keep its registration current.
+    setTimeout(() => this.syncPwaAlerts(), 2000);
     setTimeout(() => this.checkNotificationSupport(), 2000);
   }
 
-  private async syncPushoverRegistration(): Promise<void> {
+  private async syncPwaAlerts(): Promise<void> {
+    if (!this.pwaPush.isPwaAlertsEnabledLocally()) return;
     try {
-      await this.pushRegistration.registerDevice(
-        this.pushRegistration.getStoredUserKey()!
-      );
+      const saved = JSON.parse(localStorage.getItem('pushover-config') || '{}');
+      await this.pwaPush.subscribePwaAlerts({
+        radiusKm: saved.radiusKm,
+        ignoredTypes: saved.ignoredTypes,
+      });
     } catch (error) {
-      console.warn('Pushover registration sync failed:', error);
+      console.warn('Alert registration sync failed:', error);
     }
   }
-
   private async checkNotificationSupport() {
     try {
       await this.notificationService.evaluateStatus();
@@ -53,18 +55,11 @@ export class AppComponent implements OnInit {
     }
   }
 
-  private async ensurePushoverRegistration() {
-    await this.pushRegistration.registerDevice(
-      this.pushRegistration.getStoredUserKey()!
-    );
-  }
-
   async requestNotificationPermission() {
     const permission = await this.notificationService.requestPermission();
     await this.checkNotificationSupport();
 
     if (permission === 'granted') {
-      await this.ensurePushoverRegistration();
       setTimeout(() => {
         this.notificationService.showMilitaryPlaneNotification({
           icao: 'TEST123',
