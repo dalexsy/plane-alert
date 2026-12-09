@@ -12,7 +12,7 @@ import {
   recordWatchdogRecovery,
   recordWatchdogRecoveryFailure,
   isProcessPlanesLockHeld,
-} from './services/notification-health';
+} from './services/notification/notification-health';
 
 function isStale(timestamp: number | undefined, now: number): boolean {
   return !timestamp || now - timestamp > NOTIFICATION_HEALTH_STALE_MS;

@@ -7,7 +7,7 @@ import {
   parseMetarCeiling,
   type CeilingKind,
   type MetarRecord,
-} from './services/weather-ceiling-parse.util';
+} from './services/weather-ceiling/weather-ceiling-parse.util';
 
 interface StationInfo {
   icaoId?: string;

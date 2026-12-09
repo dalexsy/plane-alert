@@ -13,7 +13,7 @@ import {
   fetchDeviceDocsForUserKey,
   formatListAllDeviceEntry,
   markPushoverRegistration,
-} from './services/device-list-formatting';
+} from './services/device/device-list-formatting';
 import { createRegisterDeviceHandler } from './device-management-register';
 import { createPwaPushHandlers } from './device-management-pwa-register';
 

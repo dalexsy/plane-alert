@@ -3,20 +3,20 @@ import { onSchedule } from './on-request';
 import { logger } from './pi-logger';
 import type { DeviceRegistration } from './types';
 import { DEVICE_COLLECTION } from './constants';
-import { processDevicesWithSnapshotCache } from './services/process-devices-notifications';
+import { processDevicesWithSnapshotCache } from './services/notification/process-devices-notifications';
 import {
   buildDevicesToNotify,
   createPushoverDeviceResolver,
   pruneOrphansForUserKeys,
-} from './services/notification-processor-prepare';
+} from './services/notification/notification-processor-prepare';
 import {
   recordProcessPlanesFailure,
   recordProcessPlanesStart,
   recordProcessPlanesSuccess,
   releaseProcessPlanesLock,
   tryAcquireProcessPlanesLock,
-} from './services/notification-health';
-import { isNotificationProcessingEnabled } from './services/notification-processing-enabled';
+} from './services/notification/notification-health';
+import { isNotificationProcessingEnabled } from './services/notification/notification-processing-enabled';
 
 export async function runNotificationProcessing(
   db: JsonDocumentStore,

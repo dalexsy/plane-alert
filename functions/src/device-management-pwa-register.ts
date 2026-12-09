@@ -6,8 +6,8 @@ import type { DeviceRegistration, Location, WebPushSubscription } from './types'
 import { DEVICE_COLLECTION } from './constants';
 import { applyCors, handleOptionsPreflight } from './http';
 import { clampRadius } from './utils';
-import { getPlanesVapidPublicKey } from './services/planes-vapid';
-import { linkPushoverDocToInstallation } from './services/link-pushover-installation';
+import { getPlanesVapidPublicKey } from './services/planes-api/planes-vapid';
+import { linkPushoverDocToInstallation } from './services/device/link-pushover-installation';
 
 function pwaDocId(installationId: string): string {
   return `pwa_${installationId.trim()}`;

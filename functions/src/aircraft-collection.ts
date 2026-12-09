@@ -13,12 +13,12 @@ import {
   collectAircraftForLocation,
   storeAircraftForLocationGroup,
   type LocationGroup,
-} from './services/aircraft-snapshot-store';
+} from './services/aircraft/aircraft-snapshot-store';
 import {
   recordCollectAircraftFailure,
   recordCollectAircraftStart,
   recordCollectAircraftSuccess,
-} from './services/notification-health';
+} from './services/notification/notification-health';
 
 export { collectAircraftForLocation };
 

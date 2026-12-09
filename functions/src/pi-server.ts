@@ -17,13 +17,13 @@ import {
   createAntennaSightingsFunctions,
   startAntennaSightingsPoller,
 } from './antenna-sightings';
-import { createNotifyRowSessionHandler } from './services/row-session-push.handler';
-import { seedDefaultDeviceRegistrations } from './services/seed-default-device-registrations';
-import { readPlanesApiBuildInfo } from './services/planes-api-build-info';
-import { buildPlanesApiHealthResponse } from './services/planes-api-health';
-import { readNotificationHealth } from './services/notification-health';
-import { isPushoverSendEnabled } from './services/pushover-send-gate';
-import { getAntennaPollerStatus } from './services/antenna-sighting-poller';
+import { createNotifyRowSessionHandler } from './services/row-session/row-session-push.handler';
+import { seedDefaultDeviceRegistrations } from './services/device/seed-default-device-registrations';
+import { readPlanesApiBuildInfo } from './services/planes-api/planes-api-build-info';
+import { buildPlanesApiHealthResponse } from './services/planes-api/planes-api-health';
+import { readNotificationHealth } from './services/notification/notification-health';
+import { isPushoverSendEnabled } from './services/pushover/pushover-send-gate';
+import { getAntennaPollerStatus } from './services/antenna-sighting/antenna-sighting-poller';
 import { DEVICE_COLLECTION } from './constants';
 
 const buildInfo = readPlanesApiBuildInfo();
@@ -138,7 +138,7 @@ app.get('/reverseGeocode', async (req, res) => {
     return;
   }
   try {
-    const { reverseGeocodeDetailed } = await import('./services/geocoding');
+    const { reverseGeocodeDetailed } = await import('./services/misc/geocoding');
     const result = await reverseGeocodeDetailed(lat, lon);
     // Never return lat/lon as "address" — humans cannot read coordinates.
     res.json({

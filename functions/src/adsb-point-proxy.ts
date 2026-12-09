@@ -1,6 +1,6 @@
 import { onRequest } from './on-request';
 import { applyCors, handleOptionsPreflight } from './http';
-import { fetchAircraft } from './services/aircraft-fetcher';
+import { fetchAircraft } from './services/aircraft/aircraft-fetcher';
 
 /**
  * Proxy for ADS-B point queries so the browser avoids CORS-blocked direct API calls.
