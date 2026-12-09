@@ -1,6 +1,6 @@
 import { JsonDocumentStore } from './json-document-store';
-import { createSaveMilitarySightingHandler } from './services/military-history-save.handler';
-import { createGetMilitaryHistoryHandler } from './services/military-history-fetch.handler';
+import { createSaveMilitarySightingHandler } from './services/military/military-history-save.handler';
+import { createGetMilitaryHistoryHandler } from './services/military/military-history-fetch.handler';
 
 export type { MilitaryHistorySighting } from './military-history.types';
 

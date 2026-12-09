@@ -12,8 +12,8 @@ import {
   type DeviceRegistration,
   type HomeLocation,
   type LocationGroup,
-} from './services/aircraft-collector-types';
-import { fetchAdsbPointNonEmpty } from './services/aircraft-adsb-point';
+} from './services/aircraft/aircraft-collector-types';
+import { fetchAdsbPointNonEmpty } from './services/aircraft/aircraft-adsb-point';
 
 export {
   DEFAULT_RADIUS_KM,
@@ -22,7 +22,7 @@ export {
   type DeviceRegistration,
   type HomeLocation,
   type LocationGroup,
-} from './services/aircraft-collector-types';
+} from './services/aircraft/aircraft-collector-types';
 
 /**
  * Clamp radius to valid range

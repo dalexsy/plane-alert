@@ -7,13 +7,13 @@ import {
   type WhereClause,
   DELETE_FIELD,
   INCREMENT_FIELD,
-} from './services/json-document-store-write.util';
+} from './services/json-document/json-document-store-write.util';
 import {
   JsonCollectionReference,
   JsonDocumentReference,
   JsonDocumentSnapshot,
   JsonTransaction,
-} from './services/json-document-store-refs';
+} from './services/json-document/json-document-store-refs';
 
 export class DocumentFieldValue {
   static delete(): symbol {

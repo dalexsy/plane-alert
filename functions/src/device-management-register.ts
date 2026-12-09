@@ -11,8 +11,8 @@ import {
   clampRadius,
   validatePushoverUserKey,
 } from './utils';
-import { pruneOrphanDeviceRegistrations } from './services/prune-orphan-registrations';
-import { resolveRegistrationDeviceName } from './services/resolve-registration-device-name';
+import { pruneOrphanDeviceRegistrations } from './services/device/prune-orphan-registrations';
+import { resolveRegistrationDeviceName } from './services/device/resolve-registration-device-name';
 
 export function createRegisterDeviceHandler(db: JsonDocumentStore) {
   return onRequest(
