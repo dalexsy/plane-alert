@@ -1,5 +1,5 @@
-@use "../../styles/plane-list-item-tokens" as t;
-@use "../../styles/operator-symbol" as op;
+@use "../../styles/map/plane-list-item-tokens" as t;
+@use "../../styles/shared/operator-symbol" as op;
 
 :host {
   display: contents;
