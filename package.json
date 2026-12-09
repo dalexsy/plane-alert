@@ -58,6 +58,7 @@
   "private": true,
   "scripts": {
     "build": "ng build \u0026\u0026 node scripts/post-build.js",
+    "build:share-sw": "go run -C ../directory/tools/gen-share-sw .",
     "build:shared": "npm run build --prefix shared",
     "capture:kiosk": "go run -C tools/planes-kiosk ./cmd/capture",
     "deploy:dryl": "go run -C tools/planes-kiosk ./cmd/deploy",
@@ -71,7 +72,8 @@
     "lint:notification-delivery": "node scripts/check-notification-delivery.js",
     "lint:ui": "go run -C ../directory/tools/fleet-ui-lint .",
     "ng": "ng",
-    "prebuild": "npm run lint:ui \u0026\u0026 npm run build:shared",
+    "prebuild": "npm run lint:ui \u0026\u0026 npm run build:shared \u0026\u0026 npm run build:share-sw",
+    "prelint:lines": "npm run build:share-sw",
     "prestart": "npm run lint:ui",
     "probe:kiosk-cpu": "go run -C tools/planes-kiosk ./cmd/probe-cpu",
     "server": "node server.js",
