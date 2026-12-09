@@ -1,8 +1,8 @@
 import { JsonDocumentReference } from '../json-document/json-document-store-refs';
-import { JsonDocumentStore } from '../../json-document-store';
-import { logger } from '../../pi-logger';
+import { JsonDocumentStore } from '../..store/json-document-store';
+import { logger } from '../..pi/pi-logger';
 import { FieldValue } from '../../document-fields';
-import type { DeviceRegistration } from '../../types';
+import type { DeviceRegistration } from '../..types';
 import { pruneOldNotifications } from '../../utils';
 import { batchGetFlightData } from '../flight-data/flight-data-cache';
 import { collectMilitaryNotifications } from '../collect/collect-military-notifications';

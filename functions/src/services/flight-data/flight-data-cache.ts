@@ -1,9 +1,9 @@
-import { JsonDocumentStore } from '../../json-document-store';
+import { JsonDocumentStore } from '../..store/json-document-store';
 /**
  * Flight Data Cache Manager
  */
 
-import { logger } from '../../pi-logger';
+import { logger } from '../..pi/pi-logger';
 import { FlightData, fetchFlightData } from '../aeroapi/aeroapi-client';
 import {
   canMakeAeroApiCall,

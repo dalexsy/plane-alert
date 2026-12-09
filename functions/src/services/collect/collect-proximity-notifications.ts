@@ -1,5 +1,5 @@
-import { JsonDocumentStore } from '../../json-document-store';
-import { logger } from '../../pi-logger';
+import { JsonDocumentStore } from '../..store/json-document-store';
+import { logger } from '../..pi/pi-logger';
 import type { AdsBPlane } from '@plane-alert/shared';
 import {
   normalizeCallsign,
@@ -11,8 +11,8 @@ import {
   isMilitaryCallsign,
   humanReadableLocation,
 } from '@plane-alert/shared';
-import type { DeviceRegistration, Location } from '../../types';
-import { FRONTEND_BASE_URL, RECENT_NOTIFICATION_TTL_MS } from '../../constants';
+import type { DeviceRegistration, Location } from '../..types';
+import { FRONTEND_BASE_URL, RECENT_NOTIFICATION_TTL_MS } from '../..constants';
 import { checkAndMarkNotified } from '../notification/notification-cooldown';
 import { notificationAccountKey } from '../notification/notification-delivery';
 import { reverseGeocode } from '../misc/geocoding';

@@ -8,8 +8,8 @@ import { InputOverlayComponent } from '../../components/input-overlay/input-over
 import { ResultsOverlayComponent } from '../../components/results-overlay/results-overlay.component';
 import { ClosestPlaneOverlayComponent } from '../../components/closest-plane-overlay/closest-plane-overlay.component';
 import { LocationOverlayComponent } from '../../components/location-overlay/location-overlay.component';
-import { MapOverlayStateService } from '../../services/map/map-overlay-state.service';
-import { MapComponentFacadeService } from '../../services/map/map-component-facade.service';
+import { MapOverlayStateService } from '../../services/map/runtime/map-overlay-state.service';
+import { MapComponentFacadeService } from '../../services/map/runtime/map-component-facade.service';
 import { UiStateService } from '../../services/ui-state/ui-state.service';
 import { BrightnessDisplayService } from '../../services/brightness-display/brightness-display.service';
 import { AirportService } from '../../services/airport/airport.service';

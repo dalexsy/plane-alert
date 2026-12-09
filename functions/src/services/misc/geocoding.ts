@@ -1,6 +1,6 @@
-import { logger } from '../../pi-logger';
+import { logger } from '../..pi/pi-logger';
 import fetch from 'node-fetch';
-import { ORIGIN_HEADER } from '../../constants';
+import { ORIGIN_HEADER } from '../..constants';
 
 export type ReverseGeocodeResult = {
   address: string | null;

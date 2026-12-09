@@ -1,9 +1,9 @@
 import { JsonDocumentSnapshot } from '../json-document/json-document-store-refs';
-import { JsonDocumentStore } from '../../json-document-store';
-import { logger } from '../../pi-logger';
+import { JsonDocumentStore } from '../..store/json-document-store';
+import { logger } from '../..pi/pi-logger';
 import { FieldPath } from '../../document-fields';
-import type { DeviceRegistration, Location } from '../../types';
-import { DEVICE_COLLECTION } from '../../constants';
+import type { DeviceRegistration, Location } from '../..types';
+import { DEVICE_COLLECTION } from '../..constants';
 import { sanitizeDeviceName, inferDeviceName } from '../../utils';
 
 export type CheckDeviceEntry = {

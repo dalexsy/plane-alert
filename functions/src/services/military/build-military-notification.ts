@@ -11,8 +11,8 @@ import {
   getAircraftTypeName,
   humanReadableLocation,
 } from '@plane-alert/shared';
-import type { DeviceRegistration, Location } from '../../types';
-import { FRONTEND_BASE_URL } from '../../constants';
+import type { DeviceRegistration, Location } from '../..types';
+import { FRONTEND_BASE_URL } from '../..constants';
 import { isSpecialAircraft } from '../../utils';
 import { buildNotificationBody, getOperatorFromCallsign } from '../notification/notification-builder';
 import type { FlightData } from '../aeroapi/aeroapi-client';

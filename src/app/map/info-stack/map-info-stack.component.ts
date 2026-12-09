@@ -4,8 +4,8 @@ import { AngleOverlayComponent } from '../../components/angle-overlay/angle-over
 import { ClockComponent } from '../../components/ui/clock/clock.component';
 import { TemperatureComponent } from '../../components/ui/temperature/temperature.component';
 import { WindowViewOverlayComponent } from '../../components/window-view-overlay/window-view-overlay.component';
-import { MapOverlayStateService } from '../../services/map/map-overlay-state.service';
-import { MapComponentFacadeService } from '../../services/map/map-component-facade.service';
+import { MapOverlayStateService } from '../../services/map/runtime/map-overlay-state.service';
+import { MapComponentFacadeService } from '../../services/map/runtime/map-component-facade.service';
 import { UiStateService } from '../../services/ui-state/ui-state.service';
 import { AstronomicalDisplayService } from '../../services/astronomical-display/astronomical-display.service';
 import type { PlaneLogEntry } from '../../components/results-overlay/results-overlay.component';

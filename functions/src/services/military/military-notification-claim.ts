@@ -1,6 +1,6 @@
-import { JsonDocumentStore } from '../../json-document-store';
-import type { DeviceRegistration } from '../../types';
-import { RECENT_NOTIFICATION_TTL_MS } from '../../constants';
+import { JsonDocumentStore } from '../..store/json-document-store';
+import type { DeviceRegistration } from '../..types';
+import { RECENT_NOTIFICATION_TTL_MS } from '../..constants';
 import { checkAndMarkNotified } from '../notification/notification-cooldown';
 import { notificationAccountKey } from '../notification/notification-delivery';
 

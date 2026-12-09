@@ -1,11 +1,11 @@
-import { JsonDocumentStore } from '../../json-document-store';
-import { logger } from '../../pi-logger';
+import { JsonDocumentStore } from '../..store/json-document-store';
+import { logger } from '../..pi/pi-logger';
 import { FieldValue } from '../../document-fields';
 import {
   PROCESS_PLANES_LOCK_TTL_MS,
   SYSTEM_HEALTH_COLLECTION,
   NOTIFICATION_HEALTH_DOC_ID,
-} from '../../constants';
+} from '../..constants';
 
 export interface NotificationHealthState {
   processPlanesLockedAt?: number;

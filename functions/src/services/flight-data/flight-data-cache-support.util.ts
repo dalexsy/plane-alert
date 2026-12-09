@@ -1,5 +1,5 @@
-import { JsonDocumentStore } from '../../json-document-store';
-import { logger } from '../../pi-logger';
+import { JsonDocumentStore } from '../..store/json-document-store';
+import { logger } from '../..pi/pi-logger';
 
 const AEROAPI_STATS_COLLECTION = 'aeroapi-stats';
 const DAILY_CALL_LIMIT = 60;

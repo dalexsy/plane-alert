@@ -1,7 +1,7 @@
-@use "../styles/plane-tooltip.scss" as *;
-@use "../styles/plane-marker.scss" as *;
-@use "../styles/overlay.scss" as *;
-@use "../styles/sky-overlay.scss" as *;
+@use "../styles/map/plane-tooltip.scss" as *;
+@use "../styles/map/plane-marker.scss" as *;
+@use "../styles/shared/overlay.scss" as *;
+@use "../styles/map/sky-overlay.scss" as *;
 
 .map-shell {
   display: contents;

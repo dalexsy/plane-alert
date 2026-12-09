@@ -1,9 +1,9 @@
-import { JsonDocumentStore } from '../../json-document-store';
+import { JsonDocumentStore } from '../..store/json-document-store';
 import { FieldValue } from '../../document-fields';
 import {
   NOTIFICATION_HEALTH_DOC_ID,
   SYSTEM_HEALTH_COLLECTION,
-} from '../../constants';
+} from '../..constants';
 import { berlinCalendarDay } from '../misc/berlin-day';
 
 export const PUSHOVER_SEND_LEDGER_MAX = 500;
