@@ -9,8 +9,10 @@ updates:
       day: monday
     open-pull-requests-limit: 5
     groups:
-      security:
+      security-updates:
         applies-to: security-updates
+        patterns:
+          - "*"
       production-patch-minor:
         dependency-type: production
         update-types:
