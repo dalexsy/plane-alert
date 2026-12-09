@@ -24,8 +24,8 @@ func main() {
 		{"shared package", filepath.Join(repo, "shared"), []string{"npm", "run", "build"}},
 		{
 			"prepare functions shared-package",
-			repo,
-			[]string{"node", filepath.Join(repo, "scripts", "prepare-functions-shared.js")},
+			filepath.Join(repo, "tools", "plane-spa-scripts"),
+			[]string{"go", "run", ".", "prepare-functions-shared"},
 		},
 		{"functions TypeScript", filepath.Join(repo, "functions"), []string{"npm", "run", "build"}},
 	}
