@@ -1,27 +1,31 @@
+# SEC-016: security-first Dependabot (sole-maintainer safe).
+# Angular major/minor train: fleet bootstrap:npm-security — not Dependabot trains.
 version: 2
 updates:
   - package-ecosystem: npm
-    directory: "/"
+    directory: /
     schedule:
       interval: weekly
       day: monday
     open-pull-requests-limit: 5
     groups:
-      production-patch:
+      security:
+        applies-to: security-updates
+      production-patch-minor:
         dependency-type: production
         update-types:
           - patch
-      development-patch:
-        dependency-type: development
-        update-types:
-          - patch
+          - minor
+        exclude-patterns:
+          - "@angular*"
     ignore:
-      # Angular train is fleet bootstrap:npm-security (SEC-006), not per-repo Dependabot.
-      - dependency-name: "@angular/*"
-      - dependency-name: "@angular/build"
-      - dependency-name: typescript
+      - dependency-name: "@angular*"
+        update-types:
+          - version-update:semver-major
+          - version-update:semver-minor
+
   - package-ecosystem: github-actions
-    directory: "/"
+    directory: /
     schedule:
       interval: weekly
       day: monday
