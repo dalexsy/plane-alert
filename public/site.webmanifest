@@ -1,40 +1,40 @@
 {
-  "name": "Planes",
-  "short_name": "Planes",
+  "background_color": "#1a1b1e",
   "description": "Planes",
+  "display": "standalone",
+  "handle_links": "preferred",
   "icons": [
     {
-      "src": "/android-chrome-192x192.png?v=1779356411685-520442",
+      "src": "/android-chrome-192x192.png?v=1784000000000-pwa3",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/android-chrome-512x512.png?v=1779356411685-520442",
+      "src": "/android-chrome-512x512.png?v=1784000000000-pwa3",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/android-chrome-192x192.png?v=1779356411685-520442",
+      "src": "/assets/favicon/maskable-192x192.png?v=1784000000000-pwa3",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "/android-chrome-512x512.png?v=1779356411685-520442",
+      "src": "/assets/favicon/maskable-512x512.png?v=1784000000000-pwa3",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
     }
   ],
-  "theme_color": "#1a1b1e",
-  "background_color": "#1a1b1e",
-  "display": "standalone",
-  "start_url": "./",
-  "scope": "./",
   "launch_handler": {
     "client_mode": "navigate-existing"
   },
-  "handle_links": "preferred"
+  "name": "Planes",
+  "scope": "./",
+  "short_name": "Planes",
+  "start_url": "./",
+  "theme_color": "#1a1b1e"
 }
