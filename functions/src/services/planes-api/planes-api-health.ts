@@ -1,5 +1,5 @@
 import type { PlanesApiBuildInfo } from './planes-api-build-info';
-import { NOTIFICATION_HEALTH_STALE_MS } from '../../constants';
+import { NOTIFICATION_HEALTH_STALE_MS } from '../..constants';
 
 export interface NotificationHealthSlice {
   processPlanesLastSuccessAt?: number;

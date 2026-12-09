@@ -1,8 +1,8 @@
 import { JsonDocumentReference } from '../json-document/json-document-store-refs';
-import { JsonDocumentStore } from '../../json-document-store';
-import { logger } from '../../pi-logger';
-import type { DeviceRegistration } from '../../types';
-import { MAX_RADIUS_KM } from '../../constants';
+import { JsonDocumentStore } from '../..store/json-document-store';
+import { logger } from '../..pi/pi-logger';
+import type { DeviceRegistration } from '../..types';
+import { MAX_RADIUS_KM } from '../..constants';
 import {
   clampRadius,
   householdPushoverDeviceTarget,

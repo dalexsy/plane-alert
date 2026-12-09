@@ -20,7 +20,7 @@ export {
   getRegistrationPrefixesForCountry,
   isKnownCountry,
   ICAO_LOOKUP_CONFIG,
-} from './country-detection';
+} from './core/country-detection';
 
 // Export military detection functions
 export {
@@ -31,7 +31,7 @@ export {
   BORING_AIRCRAFT_TYPES,
   MIL_CALLSIGN_PREFIXES,
   MIL_OPERATOR_KEYWORDS,
-} from './military-detection';
+} from './military/military-detection';
 
 // Export geo utilities
 export {
@@ -41,7 +41,7 @@ export {
   computeBearing,
   bearingToCardinal,
   formatDistance,
-} from './geo-utils';
+} from './core/geo-utils';
 
 // Export notification formatting
 export {

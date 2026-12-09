@@ -1,18 +1,13 @@
 /**
  * @plane-alert/shared
- *
- * Shared aircraft detection and classification logic
- * for Plane Alert frontend and backend systems
  */
 
-// Export types
 export type {
   CountryDetectionResult,
   IcaoCountryRange,
   AdsBPlane,
 } from './types';
 
-// Export country detection functions
 export {
   getCountryFromIcaoHex,
   getCountryFromRegistration,
@@ -20,9 +15,8 @@ export {
   getRegistrationPrefixesForCountry,
   isKnownCountry,
   ICAO_LOOKUP_CONFIG,
-} from './country-detection';
+} from './core/country-detection';
 
-// Export military detection functions
 export {
   looksMilitary,
   isBoringMilitaryAircraft,
@@ -35,7 +29,7 @@ export {
   BORING_MIL_CALLSIGN_PREFIXES,
   MIL_CALLSIGN_PREFIXES,
   MIL_OPERATOR_KEYWORDS,
-} from './military-detection';
+} from './military/detect/military-detection';
 
 export {
   isLikelyHelicopter,
@@ -44,16 +38,14 @@ export {
   isHelicopterCallsign,
   isHelicopterCategory,
   isHelicopterTypeCode,
-} from './military-helicopter';
+} from './military/detect/military-helicopter';
 
-// Single Pushover + audio alert gate
 export {
   shouldAlertForAircraft,
   planeFieldsToAdsB,
-} from './military-alert-gate';
-export type { AlertAircraftOptions } from './military-alert-gate';
+} from './military/detect/military-alert-gate';
+export type { AlertAircraftOptions } from './military/detect/military-alert-gate';
 
-// Export geo utilities
 export {
   toRadians,
   toDegrees,
@@ -61,9 +53,8 @@ export {
   computeBearing,
   bearingToCardinal,
   formatDistance,
-} from './geo-utils';
+} from './core/geo-utils';
 
-// Export notification formatting
 export {
   formatNotificationBody,
   formatNotificationTitle,
@@ -77,36 +68,31 @@ export {
   getCountryFlagEmoji,
   isCoordinateLikeLocation,
   humanReadableLocation,
-} from './notification-formatter';
-export type { NotificationData } from './notification-formatter';
+} from './notification/notification-formatter';
+export type { NotificationData } from './notification/notification-formatter';
 
-// Export aircraft database utilities
 export {
   createAircraftLookupMap,
   isAircraftMilitary,
   isMilitaryAircraft,
-} from './aircraft-db-loader';
-export type { AircraftDbEntry, AircraftDbMetadata } from './aircraft-db-loader';
+} from './core/aircraft-db-loader';
+export type { AircraftDbEntry, AircraftDbMetadata } from './core/aircraft-db-loader';
 
-// Export military types for filtering
-export { COMMON_MILITARY_TYPES } from './military-types';
-export type { MilitaryAircraftType } from './military-types';
+export { COMMON_MILITARY_TYPES } from './military/data/military-types';
+export type { MilitaryAircraftType } from './military/data/military-types';
 
-// Export aircraft type name mapping
 export {
   AIRCRAFT_TYPE_NAMES,
   getAircraftTypeName,
 } from './aircraft-type-names';
 export type { AircraftTypeName } from './aircraft-type-names';
 
-// Household Pushover defaults (client + Pi backend)
 export {
   PUSHOVER_USER_KEY,
   DEFAULT_PUSH_HOME,
   DEFAULT_PUSH_DEVICE_NAMES,
 } from './pushover-defaults';
 
-// Pushover device matching (SPA + planes-api)
 export {
   PUSHOVER_UNRELIABLE_DEVICE_NAMES,
   autoMatchPushoverDevice,

@@ -1,6 +1,6 @@
 import webpush from 'web-push';
-import { logger } from '../../pi-logger';
-import type { WebPushSubscription } from '../../types';
+import { logger } from '../..pi/pi-logger';
+import type { WebPushSubscription } from '../..types';
 import { applyPlanesVapidDetails } from '../planes-api/planes-vapid';
 import { isWebPushSendEnabled } from './web-push-gate';
 

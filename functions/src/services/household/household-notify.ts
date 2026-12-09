@@ -1,6 +1,6 @@
 import { haversineDistanceKm } from '@plane-alert/shared';
 import type { AdsBPlane } from '@plane-alert/shared';
-import type { DeviceRegistration } from '../../types';
+import type { DeviceRegistration } from '../..types';
 import { clampRadius } from '../../utils';
 import type { JsonDocumentReference } from '../json-document/json-document-store-refs';
 import {

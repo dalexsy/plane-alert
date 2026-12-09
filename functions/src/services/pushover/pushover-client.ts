@@ -1,4 +1,4 @@
-import { logger } from '../../pi-logger';
+import { logger } from '../..pi/pi-logger';
 import fetch from 'node-fetch';
 import { fetchAircraftImage, downloadAndEncodeImage } from '../misc/image-fetcher';
 import { getPushoverApiToken } from '../../utils';

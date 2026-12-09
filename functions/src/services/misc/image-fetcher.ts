@@ -1,6 +1,6 @@
-import { logger } from '../../pi-logger';
+import { logger } from '../..pi/pi-logger';
 import fetch from 'node-fetch';
-import { ORIGIN_HEADER } from '../../constants';
+import { ORIGIN_HEADER } from '../..constants';
 
 function normalizeImageUrl(value: unknown): string | null {
   if (typeof value === 'string' && value.trim()) {
