@@ -1,11 +1,11 @@
 import { TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
-import { AnnouncementService } from './announcement.service';
-import { TtsService } from '../tts/tts.service';
-import { CountryService } from '../country/country.service';
-import { LanguageSwitchService } from '../language-switch/language-switch.service';
-import { SettingsService } from '../settings/settings.service';
+import { AnnouncementService } from '../announcement.service';
+import { TtsService } from '../../tts/tts.service';
+import { CountryService } from '../../country/country.service';
+import { LanguageSwitchService } from '../../language-switch/language-switch.service';
+import { SettingsService } from '../../settings/settings.service';
 import { PlaneLogEntry } from '../../components/results-overlay/results-overlay.component';
 
 describe('AnnouncementService', () => {

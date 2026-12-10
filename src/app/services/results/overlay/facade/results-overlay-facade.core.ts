@@ -1,7 +1,7 @@
 import { Injectable, ChangeDetectorRef } from '@angular/core';
 import * as L from 'leaflet';
 import { Subscription } from 'rxjs';
-import { SettingsService } from '../settings/settings.service';
+import { SettingsService } from '../../../settings/settings.service';
 import { CountryService } from '../country/country.service';
 import { SpecialListService } from '../special-list/special-list.service';
 import { ScanService } from '../scan/scan.service';

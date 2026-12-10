@@ -1,12 +1,12 @@
 import { Injectable, ChangeDetectorRef } from '@angular/core';
-import { MapRuntimeService } from '../runtime/map-runtime.service';
-import { MapOverlayStateService } from '../runtime/map-overlay-state.service';
+import { MapRuntimeService } from '../../runtime/map-runtime.service';
+import { MapOverlayStateService } from '../../runtime/map-overlay-state.service';
 import { FollowService } from '../follow/follow.service';
 import { PlaneCenteringService } from '../plane-centering/plane-centering.service';
 import { FollowCoordinatorService } from '../follow-coordinator/follow-coordinator.service';
 import { PlaneModel } from '../../models/plane-model';
 import { PlaneLogEntry } from '../../components/results-overlay/results-overlay.component';
-import { MapPlaneOperationsService } from '../runtime/map-plane-operations.service';
+import { MapPlaneOperationsService } from '../../runtime/planes/map-plane-operations.service';
 
 @Injectable({ providedIn: 'root' })
 export class MapFollowHandlersService {

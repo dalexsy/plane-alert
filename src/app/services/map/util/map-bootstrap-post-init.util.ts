@@ -1,11 +1,11 @@
 import type { ChangeDetectorRef } from '@angular/core';
 import type { InputOverlayComponent } from '../../components/input-overlay/input-overlay.component';
 import type { MapRuntimeService } from '../runtime/map-runtime.service';
-import type { SettingsService } from '../settings/settings.service';
+import type { SettingsService } from '../../settings/settings.service';
 import type { MapInitializerService } from '../map-initializer/map-initializer.service';
 import type { UiStateService } from '../ui-state/ui-state.service';
 import type { MapPlaneOperationsService } from '../runtime/map-plane-operations.service';
-import type { LocationContextService } from '../location-context/location-context.service';
+import type { LocationContextService } from '../../location-context/location-context.service';
 import { addressLooksWrongForCoordinates } from './map-address-sync.util';
 
 export function syncBootstrapLocationAddress(deps: {

@@ -9,9 +9,9 @@ import { MapBootstrapSubscriptionsService } from './map-bootstrap-subscriptions.
 import { MapPlaneOperationsService } from '../runtime/map-plane-operations.service';
 import { MapWeatherUiService } from '../ui/map-weather-ui.service';
 import { AircraftDbService } from '../aircraft-db/aircraft-db.service';
-import { SettingsService } from '../settings/settings.service';
+import { SettingsService } from '../../settings/settings.service';
 import { SpecialListService } from '../special-list/special-list.service';
-import { LocationContextService } from '../location-context/location-context.service';
+import { LocationContextService } from '../../location-context/location-context.service';
 import { GeocodingCacheService } from '../geocoding-cache/geocoding-cache.service';
 import { MapInitializerService } from '../map-initializer/map-initializer.service';
 import { AirportService } from '../airport/airport.service';

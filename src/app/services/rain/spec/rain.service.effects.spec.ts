@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { RainService } from './rain.service';
+import { RainService } from '../rain.service';
 import { take } from 'rxjs/operators';
 
 describe('RainService effects', () => {

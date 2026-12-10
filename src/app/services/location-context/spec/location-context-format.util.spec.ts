@@ -1,4 +1,4 @@
-import { formatTimeForTimezone } from './location-context-format.util';
+import { formatTimeForTimezone } from '../util/location-context-format.util';
 
 describe('formatTimeForTimezone', () => {
   const berlin: { timezone: string; utcOffset: number; dst: boolean } = {

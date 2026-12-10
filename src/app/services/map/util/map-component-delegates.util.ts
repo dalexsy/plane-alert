@@ -1,5 +1,5 @@
 import { ChangeDetectorRef } from '@angular/core';
-import { ViewConeConfig } from '../settings/settings.service';
+import { ViewConeConfig } from '../../settings/settings.service';
 import { InputOverlayComponent } from '../../components/input-overlay/input-overlay.component';
 import type { PlaneLogEntry } from '../../components/results-overlay/results-overlay.component';
 import { MapUiControlsService } from '../ui/map-ui-controls.service';

@@ -1,6 +1,6 @@
 import { Injectable, ChangeDetectorRef } from '@angular/core';
-import { ViewConeConfig } from '../settings/settings.service';
-import { SettingsService } from '../settings/settings.service';
+import { ViewConeConfig } from '../../settings/settings.service';
+import { SettingsService } from '../../settings/settings.service';
 import { UiStateService } from '../ui-state/ui-state.service';
 import { WeatherOverlayService } from '../weather-overlay/weather-overlay.service';
 import { MapRuntimeService } from '../runtime/map-runtime.service';

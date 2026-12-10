@@ -17,7 +17,7 @@
     "build:esm": "tsc -p tsconfig.esm.json",
     "build:cjs": "tsc -p tsconfig.cjs.json",
     "build:types": "tsc -p tsconfig.types.json",
-    "copy:data": "node -e \"require('fs').cpSync('data', 'dist/data', {recursive: true})\"",
+    "copy:data": "node -e \"require('fs').cpSync('src/data', 'dist/data', {recursive: true}); require('fs').cpSync('src/data', 'data', {recursive: true})\"",
     "clean": "rimraf dist",
     "test": "echo retired",
     "prepublishOnly": "npm run clean && npm run build"
@@ -32,7 +32,7 @@
   "author": "Plane Alert",
   "license": "MIT",
   "devDependencies": {
-    "typescript": "^5.0.0",
+    "typescript": "~5.9.2",
     "rimraf": "^5.0.0"
   },
   "files": [
