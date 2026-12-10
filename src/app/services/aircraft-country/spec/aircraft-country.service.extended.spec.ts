@@ -4,7 +4,7 @@ import {
   HttpTestingController,
   provideHttpClientTesting,
 } from '@angular/common/http/testing';
-import { AircraftCountryService } from './aircraft-country.service';
+import { AircraftCountryService } from '../aircraft-country.service';
 import icaoRanges from '../../../assets/data/icao-country-ranges.json';
 
 describe('AircraftCountryService extended', () => {

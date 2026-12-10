@@ -1,6 +1,6 @@
 import { Injectable, ChangeDetectorRef, Inject } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
-import { SettingsService } from '../settings/settings.service';
+import { SettingsService } from '../../settings/settings.service';
 import { UiStateService } from '../ui-state/ui-state.service';
 import { PlaneDisplayService } from '../plane-display/plane-display.service';
 import { AirportService } from '../airport/airport.service';

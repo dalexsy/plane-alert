@@ -7,7 +7,7 @@ import { MapHostRefs } from './map-bootstrap.service';
 import { MapPlaneOperationsService } from '../runtime/map-plane-operations.service';
 import { MapFollowHandlersService } from '../ui/map-follow-handlers.service';
 import { MapCloudLayerFilterService } from '../ui/map-cloud-layer-filter.service';
-import { SettingsService } from '../settings/settings.service';
+import { SettingsService } from '../../settings/settings.service';
 import { FilterManagementService } from '../filter-management/filter-management.service';
 import { PlaneFollowService } from '../plane-follow/plane-follow.service';
 import { PlaneFilterService } from '../plane-filter/plane-filter.service';

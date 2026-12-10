@@ -1,8 +1,8 @@
 import type { ChangeDetectorRef } from '@angular/core';
 import type { MapRuntimeService } from '../runtime/map-runtime.service';
 import type { MapPlaneOperationsService } from '../runtime/map-plane-operations.service';
-import type { SettingsService } from '../settings/settings.service';
-import type { LocationContextService } from '../location-context/location-context.service';
+import type { SettingsService } from '../../settings/settings.service';
+import type { LocationContextService } from '../../location-context/location-context.service';
 import type { GeocodingCacheService } from '../geocoding-cache/geocoding-cache.service';
 import type { MapInitializerService } from '../map-initializer/map-initializer.service';
 import type { AirportService } from '../airport/airport.service';

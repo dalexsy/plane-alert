@@ -1,13 +1,13 @@
 {
   "dependencies": {
-    "@angular/animations": "^19.2.5",
-    "@angular/common": "^19.2.0",
-    "@angular/compiler": "^19.2.0",
-    "@angular/core": "^19.2.0",
-    "@angular/forms": "^19.2.0",
-    "@angular/platform-browser": "^19.2.0",
-    "@angular/platform-browser-dynamic": "^19.2.0",
-    "@angular/router": "^19.2.0",
+    "@angular/animations": "^21.2.26",
+    "@angular/common": "^21.2.26",
+    "@angular/compiler": "^21.2.26",
+    "@angular/core": "^21.2.26",
+    "@angular/forms": "^21.2.26",
+    "@angular/platform-browser": "^21.2.26",
+    "@angular/platform-browser-dynamic": "^21.2.26",
+    "@angular/router": "^21.2.26",
     "@dryl/app-data": "file:../dryl/app-data",
     "@dryl/auth-client": "file:../dryl/auth-client",
     "@dryl/storage": "file:../dryl/storage",
@@ -24,20 +24,16 @@
     "zone.js": "~0.15.0"
   },
   "devDependencies": {
-    "@angular-devkit/build-angular": "^19.2.6",
-    "@angular/cli": "^19.2.6",
-    "@angular/compiler-cli": "^19.2.0",
+    "@angular/build": "^21.2.26",
+    "@angular/cli": "^21.2.26",
+    "@angular/compiler-cli": "^21.2.26",
     "@types/jasmine": "~5.1.0",
     "concurrently": "^9.2.1",
     "cors": "^2.8.5",
     "express": "^5.1.0",
     "jasmine-core": "~5.6.0",
-    "karma": "~6.4.0",
-    "karma-chrome-launcher": "~3.2.0",
-    "karma-coverage": "~2.2.0",
-    "karma-jasmine": "~5.1.0",
-    "karma-jasmine-html-reporter": "~2.1.0",
-    "typescript": "~5.7.2"
+    "jsdom": "^28.0.0",
+    "typescript": "~5.9.2"
   },
   "dryl": {
     "maintain": {
@@ -54,6 +50,26 @@
     }
   },
   "name": "plane-alert",
+  "overrides": {
+    "@angular/common": "$@angular/common",
+    "@angular/compiler": "$@angular/compiler",
+    "@angular/core": "$@angular/core",
+    "@angular/forms": "$@angular/forms",
+    "@angular/platform-browser": "$@angular/platform-browser",
+    "@angular/router": "$@angular/router",
+    "@modelcontextprotocol/sdk": "\u003e=1.32.1",
+    "body-parser": "\u003e=2.3.1",
+    "cross-spawn": "\u003e=7.1.2",
+    "form-data": "\u003e=4.0.4",
+    "happy-dom": "\u003e=21.0.4",
+    "minimist": "\u003e=1.2.8",
+    "piscina": "\u003e=5.4.0",
+    "proxy-addr": "\u003e=2.0.7",
+    "qs": "\u003e=6.15.4",
+    "shell-quote": "\u003e=1.8.3",
+    "tar": "\u003e=8.0.2",
+    "webpack-dev-server": "\u003e=5.2.1"
+  },
   "packageManager": "npm@11.17.0",
   "private": true,
   "scripts": {

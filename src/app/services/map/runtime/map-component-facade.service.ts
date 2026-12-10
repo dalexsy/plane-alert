@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { SettingsService } from '../settings/settings.service';
+import { SettingsService } from '../../settings/settings.service';
 import { AddressResolutionService } from '../address-resolution/address-resolution.service';
 import { PlaneFilteringService } from '../plane-filtering/plane-filtering.service';
 import { MapRuntimeService } from './map-runtime.service';

@@ -7,7 +7,7 @@ import {
 import {
   AircraftCountryService,
   CountryDetectionResult,
-} from './aircraft-country.service';
+} from '../aircraft-country.service';
 import icaoRanges from '../../../assets/data/icao-country-ranges.json';
 
 describe('AircraftCountryService', () => {

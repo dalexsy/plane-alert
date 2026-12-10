@@ -3,7 +3,7 @@ import { MapRuntimeService } from '../runtime/map-runtime.service';
 import { MapOverlayStateService } from '../runtime/map-overlay-state.service';
 import { MapPlaneOperationsService } from '../runtime/map-plane-operations.service';
 import { FollowCoordinatorService } from '../follow-coordinator/follow-coordinator.service';
-import { SettingsService, ViewConeConfig } from '../settings/settings.service';
+import { SettingsService, ViewConeConfig } from '../../settings/settings.service';
 import { BrightnessService } from '../brightness/brightness.service';
 import { leafletPanShouldAnimate } from '../../utils/map-motion/map-motion.util';
 
