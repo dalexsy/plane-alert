@@ -2,23 +2,33 @@
 package pwaapi
 
 import (
+	"context"
 	"dryl-planes/internal/alertstore"
 	"encoding/json"
+	"log"
 	"math"
 	"net/http"
 	"net/url"
 	"regexp"
 	"strings"
+	"time"
 )
 
 type Store interface {
 	Upsert(alertstore.Device) error
 	Remove(id string) error
+	Count() int
+}
+
+// Sender delivers a Web Push payload to one device (optional on Handler).
+type Sender interface {
+	Send(ctx context.Context, d alertstore.Device, payload []byte) (gone bool, err error)
 }
 
 type Handler struct {
 	Store     Store
 	PublicKey string
+	Sender    Sender
 }
 
 var (
@@ -120,11 +130,46 @@ func (h *Handler) register(w http.ResponseWriter, r *http.Request) {
 			ignored = append(ignored, t)
 		}
 	}
-	err := h.Store.Upsert(alertstore.Device{ID: in.InstallationID, Endpoint: s.Endpoint, P256dh: s.Keys.P256dh, Auth: s.Keys.Auth,
-		Lat: loc.Lat, Lon: loc.Lon, RadiusKm: math.Min(radius, 500), Unit: unit, Ignored: ignored})
+	device := alertstore.Device{ID: in.InstallationID, Endpoint: s.Endpoint, P256dh: s.Keys.P256dh, Auth: s.Keys.Auth,
+		Lat: loc.Lat, Lon: loc.Lon, RadiusKm: math.Min(radius, 500), Unit: unit, Ignored: ignored}
+	err := h.Store.Upsert(device)
 	if err != nil {
 		reply(w, 500, map[string]string{"error": "Internal error"})
 		return
 	}
+	h.sendRegistrationTest(device)
 	reply(w, 200, map[string]any{"success": true, "enabled": true})
+}
+
+func (h *Handler) DeviceCount() int {
+	if h.Store == nil {
+		return 0
+	}
+	return h.Store.Count()
+}
+
+func (h *Handler) sendRegistrationTest(d alertstore.Device) {
+	if h.Sender == nil {
+		return
+	}
+	payload, err := json.Marshal(map[string]string{
+		"title": "Plane Alert connected",
+		"body":  "You will get an alert when military aircraft enter your radius.",
+		"url":   "https://planes.dryl.io/",
+		"icon":  "https://planes.dryl.io/assets/favicon/military/android-chrome-192x192.png",
+		"tag":   "plane-alert-registration",
+	})
+	if err != nil {
+		return
+	}
+	go func(dev alertstore.Device, body []byte) {
+		ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
+		defer cancel()
+		gone, err := h.Sender.Send(ctx, dev, body)
+		if gone {
+			_ = h.Store.Remove(dev.ID)
+		} else if err != nil {
+			log.Printf("registration test push: %v", err)
+		}
+	}(d, payload)
 }

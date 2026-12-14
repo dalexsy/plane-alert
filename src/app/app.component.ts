@@ -36,13 +36,23 @@ export class AppComponent implements OnInit {
   }
 
   private async syncPwaAlerts(): Promise<void> {
-    if (!this.pwaPush.isPwaAlertsEnabledLocally()) return;
+    if (!this.pwaPush.shouldSyncPwaAlerts()) return;
+    const promptedKey = 'plane-alert-push-prompted';
+    const shouldPrompt =
+      typeof Notification !== 'undefined' &&
+      Notification.permission === 'default' &&
+      !sessionStorage.getItem(promptedKey);
     try {
       const saved = JSON.parse(localStorage.getItem('pushover-config') || '{}');
-      await this.pwaPush.subscribePwaAlerts({
+      const result = await this.pwaPush.subscribePwaAlerts({
+        prompt: shouldPrompt,
         radiusKm: saved.radiusKm,
         ignoredTypes: saved.ignoredTypes,
       });
+      if (shouldPrompt) sessionStorage.setItem(promptedKey, '1');
+      if (result === 'subscribed') {
+        this.pwaPush.setPwaAlertsEnabledLocally(true);
+      }
     } catch (error) {
       console.warn('Alert registration sync failed:', error);
     }

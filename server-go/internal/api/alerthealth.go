@@ -5,5 +5,9 @@ func (a *App) alertHealth() map[string]any {
 		return map[string]any{"enabled": false, "reason": a.AlertsOff}
 	}
 	scan, sent := a.AlertStats()
-	return map[string]any{"enabled": true, "lastScanUnix": scan, "sent": sent}
+	out := map[string]any{"enabled": true, "lastScanUnix": scan, "sent": sent}
+	if n := a.Alerts.DeviceCount(); n >= 0 {
+		out["devices"] = n
+	}
+	return out
 }
