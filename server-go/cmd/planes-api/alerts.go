@@ -40,7 +40,7 @@ func startAlerts(app *api.App, root string) (r *alertrun.Runner, err error) {
 		Sender:   alertrun.WebPush{Keys: keys, Subject: alertstore.Subject()},
 		Interval: 60 * time.Second,
 	}
-	app.Alerts = &pwaapi.Handler{Store: store, PublicKey: keys.PublicKey}
+	app.Alerts = &pwaapi.Handler{Store: store, PublicKey: keys.PublicKey, Sender: runner.Sender}
 	app.AlertStats = runner.Stats
 	return runner, nil
 }

@@ -136,7 +136,7 @@ export async function evaluateNotificationStatus(): Promise<NotificationStatusIn
     }
     return {
       state: 'blocked', icon: '🚫', label: 'Notifications blocked',
-      details: 'Notifications are turned off for PlaneAlert. Enable them in the browser site settings, then tap the button again.',
+      details: 'Notifications are blocked for Plane Alert. On Android, open installed app info and allow notifications, or use notification settings in the app and save again.',
       canRequest: true, canTest: false,
     };
   }

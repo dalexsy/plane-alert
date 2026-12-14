@@ -1,4 +1,5 @@
 import { PUSHOVER_USER_KEY } from '@plane-alert/shared';
+import { PWA_ALERTS_ENABLED_KEY } from '../pwa-push/pwa-push.util';
 
 export interface MilitaryAircraftType {
   code: string;
@@ -42,6 +43,23 @@ export interface PushoverConfigState {
   preferPushoverChannel: boolean;
 }
 
+/** True when this install should register for server push (not explicitly turned off). */
+export function inferPwaAlertsEnabled(): boolean {
+  const flag = localStorage.getItem(PWA_ALERTS_ENABLED_KEY);
+  if (flag === '1') return true;
+  if (flag === '0') return false;
+  if (typeof window !== 'undefined') {
+    const standalone =
+      window.matchMedia('(display-mode: standalone)').matches ||
+      (navigator as Navigator & { standalone?: boolean }).standalone === true;
+    if (standalone) return true;
+  }
+  if (localStorage.getItem('pushover-config')) return true;
+  if (localStorage.getItem('plane-alert-pushover-device')?.trim()) return true;
+  if (localStorage.getItem('plane-alert-device-name')?.trim()) return true;
+  return false;
+}
+
 export function loadPushoverConfig(
   commonTypes: MilitaryAircraftType[],
   storedUserKey: string
@@ -52,7 +70,7 @@ export function loadPushoverConfig(
     radiusKm: 100,
     distanceUnit: 'km',
     pushoverUserKey: storedUserKey || PUSHOVER_USER_KEY,
-    pwaAlertsEnabled: localStorage.getItem('plane-alert-pwa-alerts-enabled') === '1',
+    pwaAlertsEnabled: inferPwaAlertsEnabled(),
     pushoverFallback: localStorage.getItem('plane-alert-pushover-fallback') === '1',
     confirmWebPushReceived: false,
     preferPushoverChannel: false,

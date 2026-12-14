@@ -8,6 +8,7 @@ import {
 import { SettingsService } from '../settings/settings.service';
 import { DEFAULT_PUSH_HOME } from '@plane-alert/shared';
 import { PushRegistrationService } from '../push-registration/push-registration.service';
+import { inferPwaAlertsEnabled } from '../pushover/pushover-config.util';
 import {
   getOrCreateInstallationId,
   PWA_ALERTS_ENABLED_KEY,
@@ -31,7 +32,11 @@ export class PwaPushService {
   ) {}
 
   isPwaAlertsEnabledLocally(): boolean {
-    return localStorage.getItem(PWA_ALERTS_ENABLED_KEY) === '1';
+    return inferPwaAlertsEnabled();
+  }
+
+  shouldSyncPwaAlerts(): boolean {
+    return this.isPwaAlertsEnabledLocally();
   }
 
   setPwaAlertsEnabledLocally(enabled: boolean): void {
